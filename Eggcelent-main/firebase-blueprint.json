@@ -1,0 +1,85 @@
+{
+  "entities": {
+    "user": {
+      "title": "User",
+      "description": "User profile information",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string" },
+        "displayName": { "type": "string" },
+        "setupComplete": { "type": "boolean" },
+        "pin": { "type": "string", "description": "4-digit security PIN" }
+      },
+      "required": ["uid", "email"]
+    },
+    "incubator": {
+      "title": "Incubator",
+      "description": "Active incubator state and configuration",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "ownerId": { "type": "string" },
+        "targetTemp": { "type": "number" },
+        "targetHumidity": { "type": "number" },
+        "currentTemp": { "type": "number" },
+        "currentHumidity": { "type": "number" },
+        "mode": { "type": "string", "enum": ["autonomous", "manual"] },
+        "eggCount": { "type": "number" },
+        "eggType": { "type": "string" },
+        "waterLevel": { "type": "number" },
+        "isLocked": { "type": "boolean" },
+        "heatLamp": { "type": "boolean" },
+        "ventilation": { "type": "boolean" },
+        "mist": { "type": "boolean" },
+        "water": { "type": "boolean" },
+        "camera": { "type": "boolean" },
+        "incubationStartedAt": { "type": "string", "format": "date-time" },
+        "currentDay": { "type": "number" },
+        "totalDays": { "type": "number" },
+        "status": { "type": "string", "enum": ["idle", "active"] },
+        "hatchedCount": { "type": "number" }
+      }
+    },
+    "history": {
+      "title": "Incubation Cycle",
+      "description": "Logged incubation cycle",
+      "type": "object",
+      "properties": {
+        "startDate": { "type": "string", "format": "date-time" },
+        "endDate": { "type": "string", "format": "date-time" },
+        "eggType": { "type": "string" },
+        "totalEggs": { "type": "number" },
+        "hatchedCount": { "type": "number" },
+        "outcome": { "type": "string" }
+      }
+    },
+    "cameraLog": {
+      "title": "Camera Log",
+      "description": "Archived incubator images",
+      "type": "object",
+      "properties": {
+        "imageUrl": { "type": "string" },
+        "timestamp": { "type": "string", "format": "date-time" }
+      }
+    }
+  },
+  "firestore": {
+    "users/{userId}": {
+      "schema": "user",
+      "description": "User profiles"
+    },
+    "incubators/{userId}": {
+      "schema": "incubator",
+      "description": "Real-time incubator state"
+    },
+    "incubators/{userId}/cycles/{cycleId}": {
+      "schema": "history",
+      "description": "Past incubation cycles"
+    },
+    "incubators/{userId}/cameraLogs/{logId}": {
+      "schema": "cameraLog",
+      "description": "History of captured images"
+    }
+  }
+}

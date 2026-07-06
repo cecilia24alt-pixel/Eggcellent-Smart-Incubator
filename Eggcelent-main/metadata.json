@@ -1,0 +1,6 @@
+{
+  "name": "Eggcelent",
+  "description": "Smart Egg Incubator IoT Dashboard for real-time monitoring and control.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["PWA", "IoT Dashboard", "Real-time Monitoring"]
+}

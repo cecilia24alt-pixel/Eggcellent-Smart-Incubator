@@ -1,0 +1,21 @@
+{
+  "name": "Eggcelent - Smart Incubator",
+  "short_name": "Eggcelent",
+  "description": "Smart Egg Incubator IoT Dashboard",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#12140D",
+  "theme_color": "#FFD700",
+  "icons": [
+    {
+      "src": "https://picsum.photos/seed/egg/192/192",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "https://picsum.photos/seed/egg/512/512",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
